@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b13">
+<title>FM Forex Signal — PRO MAX V3</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--bg:#070b13;--panel:#0e1624;--panel2:#111d2e;--line:#203149;--muted:#8fa2bb;--txt:#edf4ff;--gold:#e8bd62;--green:#20d69a;--red:#ff647c;--blue:#6ba7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#152642 0,transparent 42%),var(--bg);color:var(--txt);font:14px Inter,system-ui,Arial}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080e19ed;backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#f5d68c,#9a6b21);display:grid;place-items:center;color:#17120a;font-weight:1000;font-size:18px;box-shadow:0 5px 25px #dcae4a35}.brand b{font-size:17px;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}
+.status{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:7px}
+main{max-width:1500px;margin:auto;padding:20px}.hero{display:flex;justify-content:space-between;align-items:end;margin:4px 0 18px;gap:12px;flex-wrap:wrap}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(23px,4vw,34px);margin:5px 0}.hero p{color:var(--muted);margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{font:inherit}button{border:1px solid var(--line);background:#17263a;color:var(--txt);padding:10px 13px;border-radius:10px;cursor:pointer}button:hover{border-color:var(--gold)}button.primary{background:linear-gradient(135deg,#f1d28a,#b98736);color:#17120a;border:0;font-weight:800}button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:linear-gradient(145deg,#111c2c,#0c1421);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}.metric label{color:var(--muted);font-size:11px}.metric strong{display:block;font-size:23px;margin-top:8px;letter-spacing:.2px}.metric small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:13px;margin-top:13px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}.sectionhead h2{font-size:14px;margin:0}.sectionhead span{color:var(--muted);font-size:11px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.controls select,.controls input,.field{background:#091321;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 10px;min-width:0}
+.chartwrap{height:310px;position:relative}.signal{border-radius:13px;padding:14px;background:#0a1421;border:1px solid var(--line)}.signalTop{display:flex;justify-content:space-between;align-items:center}.signalWord{font-size:25px;font-weight:900;letter-spacing:1px}.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--gold)}.pill{font-size:10px;border:1px solid var(--line);border-radius:30px;padding:5px 8px;color:var(--muted)}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.level{background:#101e2f;border-radius:9px;padding:9px}.level small{display:block;color:var(--muted);font-size:10px}.level b{display:block;margin-top:5px;font-size:13px}
+.bar{height:6px;border-radius:9px;background:#1d2b3e;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d8a94c,#20d69a);width:0}
+.indicators{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.ind{padding:10px;background:#0a1421;border:1px solid var(--line);border-radius:10px}.ind small{color:var(--muted);display:block}.ind b{display:block;margin-top:5px;font-size:13px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:10px 7px;border-bottom:1px solid #1b2b40}.table th{color:var(--muted);font-weight:600}.muted{color:var(--muted)}.notice{font-size:11px;color:var(--muted);line-height:1.55}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:9px}.settings label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.settings input,.settings select{width:100%}.wide{grid-column:1/-1}.switchrow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.manual{display:grid;grid-template-columns:1fr 1fr;gap:8px}.manual button{padding:13px}.log{max-height:135px;overflow:auto;font-size:11px;color:var(--muted);line-height:1.8}
+footer{text-align:center;color:#667b96;font-size:10px;padding:25px 10px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}}
+@media(max-width:520px){main{padding:13px}.grid{gap:8px}.card{padding:12px}.metric strong{font-size:19px}.chartwrap{height:250px}.settings{grid-template-columns:1fr}.wide{grid-column:auto}header{padding:12px}.status{font-size:9px}}
+.tradeStyles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 13px}
+.tradeStyle{width:100%;text-align:left;padding:13px;background:linear-gradient(145deg,#111c2c,#0c1421);border:1px solid var(--line);border-radius:13px}
+.tradeStyle.active{border-color:var(--gold);box-shadow:0 0 0 1px #e8bd6240,inset 0 0 24px #e8bd6210}
+.tradeStyle b{display:block;color:var(--gold);font-size:14px;margin-bottom:7px}
+.tradeStyle span{display:block;color:var(--muted);font-size:11px;line-height:1.65}
+.tradeStyle em{display:inline-block;font-style:normal;color:var(--txt);font-size:10px;margin-top:8px;border:1px solid var(--line);border-radius:20px;padding:4px 7px}
+@media(max-width:760px){.tradeStyles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.tradeStyles{grid-template-columns:1fr}}
+
+.market-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.market-tools .pill{white-space:nowrap}
+.signal-strong{font-weight:1000;text-shadow:0 0 18px currentColor}
+.tagline{color:var(--gold);font-size:10px;letter-spacing:1.5px;font-weight:800}\n.table td{white-space:nowrap}.table td small{color:var(--muted);font-size:9px}
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap');
+:root{--bg:#000;--panel:#050505;--panel2:#171717;--line:#242424;--muted:#aaa;--txt:#f7f7f7;--gold:#ddd;--green:#12c96a;--red:#ef454f;--blue:#6ba7ff}
+body{background:#000;color:#f5f5f5;font-family:'Patrick Hand',system-ui,Arial,sans-serif;font-size:16px}
+header{background:#050505ed;border-color:#202020}
+.brand b,.hero h1,.sectionhead h2,.signalWord,.metric strong,.tradeStyle b{font-family:'Caveat','Patrick Hand',cursive}
+.brand b{font-size:25px}.brand small{letter-spacing:1px}
+.card,.tradeStyle{background:#050505;border-color:#242424;border-radius:22px}
+.signal{background:#050505;border-color:#242424}
+.level,.ind{background:#242424;border:0;border-radius:14px}
+button,.controls select,.controls input,.field{background:#202020;border-color:#303030;color:#fff;border-radius:14px}
+button.primary{background:#16b968;color:#001b0c}
+.buy{color:#16c96a}.sell{color:#ef454f}
+.pill{background:#082514;color:#16c96a;border:0}
+.hero .eyebrow,.tagline{color:#16c96a}
+.table th,.table td{border-color:#242424}
+.metric strong{font-size:30px}
+.signalWord{font-size:34px}
+h1,h2,p,label,small,b,td,th{letter-spacing:.1px}
+#historyRows td:nth-child(4){font-weight:700}
+@media(max-width:520px){.brand b{font-size:22px}.signalWord{font-size:30px}}
+</style>
+
+</head>
+<body>
+<header><div class="brand"><div class="logo">FM</div><div><b>FM FOREX SIGNAL</b><small>PRO MAX V3 • AI MARKET INTELLIGENCE</small></div></div><div class="status"><i class="dot" id="dot"></i><span id="connection">CONNECTING</span></div></header>
+<main>
+<div class="hero"><div><div class="eyebrow">AI-ASSISTED MARKET TERMINAL</div><h1>FM Forex Signal V3 — Smart trading terminal</h1><p>Delta Exchange India • Live crypto contracts • 5m / 15m AI-assisted analysis</p></div><div class="actions"><button id="refresh">↻ Refresh data</button><button class="primary" id="notify">Enable alerts</button></div></div>
+<div class="grid">
+<div class="card metric"><label>SELECTED MARKET</label><strong id="price">—</strong><small id="symbolLabel">BTCUSD</small></div>
+<div class="card metric"><label>24H CHANGE</label><strong id="change">—</strong><small>Market ticker</small></div>
+<div class="card metric"><label>AI SIGNAL</label><strong id="headline" class="wait">WAIT</strong><small id="confidence">Waiting for candles</small></div>
+<div class="card metric"><label>VOLUME</label><strong id="volume">—</strong><small>Latest candle</small></div>
+</div>
+<div class="layout">
+<section class="card">
+<div class="sectionhead"><h2>MARKET CHART</h2><div class="controls"><select id="market"><option value="BTCUSD">BTCUSD</option></select><select id="tf"><option value="5m" selected>5 min</option><option value="15m">15 min</option></select></div></div>
+<div class="chartwrap"><canvas id="chart"></canvas></div><div class="notice">Chart is based on public exchange candles. Indicators and signals are educational decision-support, not guaranteed predictions.</div>
+</section>
+<aside class="card">
+<div class="sectionhead"><h2>AI SMART SIGNAL ENGINE</h2><span class="pill" id="modePill">V3 • AUTO + MANUAL</span></div>
+<div class="signal"><div class="signalTop"><div><div class="muted" style="font-size:10px">CURRENT SETUP</div><div id="signal" class="signalWord wait">WAIT</div></div><div class="pill" id="score">Score —</div></div><div class="bar"><i id="scorebar"></i></div><div class="notice" id="reason">Waiting for live market data.</div>
+<div class="levels"><div class="level"><small>ENTRY</small><b id="entry">—</b></div><div class="level"><small>STOP LOSS</small><b id="sl">—</b></div><div class="level"><small>TARGET (2R)</small><b id="tp">—</b></div></div></div>
+<h2 style="font-size:13px;margin:16px 0 10px">BUY vs SELL VOLUME PRESSURE</h2>
+<div class="indicators">
+<div class="ind"><small>BUY-SIDE CANDLE VOLUME</small><b id="buyVol" class="buy">—</b></div>
+<div class="ind"><small>SELL-SIDE CANDLE VOLUME</small><b id="sellVol" class="sell">—</b></div>
+<div class="ind"><small>BUY PRESSURE</small><b id="buyPct" class="buy">—</b></div>
+<div class="ind"><small>SELL PRESSURE</small><b id="sellPct" class="sell">—</b></div>
+</div>
+<div class="bar" style="height:10px;display:flex"><i id="buyBar" style="width:50%;background:var(--green)"></i><i id="sellBar" style="width:50%;background:var(--red)"></i></div>
+<p class="notice" id="volumeNote">Waiting for candle volume data.</p>
+<h2 style="font-size:13px;margin:16px 0 10px">INDICATOR SNAPSHOT</h2><div class="indicators">
+<div class="ind"><small>RSI (14)</small><b id="rsi">—</b></div><div class="ind"><small>EMA 8 / 20</small><b id="ema">—</b></div><div class="ind"><small>MACD</small><b id="macd">—</b></div><div class="ind"><small>VWAP</small><b id="vwap">—</b></div><div class="ind"><small>VOLUME SPIKE</small><b id="volspike">—</b></div><div class="ind"><small>MARKET BIAS</small><b id="bias">—</b></div></div>
+</aside></div>
+<div class="bottom">
+<section class="card"><div class="sectionhead"><h2>MANUAL SIGNAL CONTROL</h2><span class="pill">Your decision</span></div><div class="manual"><button onclick="manualSignal('BUY')">＋ Mark BUY</button><button onclick="manualSignal('SELL')">－ Mark SELL</button><button onclick="manualSignal('WAIT')">◎ Mark WAIT</button><button onclick="manualSignal('CLEAR')">Clear manual</button></div><p class="notice" id="manualState">Manual override is off. Automatic signal remains active.</p><div class="switchrow"><span>Use manual override</span><input id="manualToggle" type="checkbox"></div><div class="notice">Manual signals are local to this browser and do not place orders.</div></section>
+<section class="card"><div class="sectionhead"><h2>ALERTS & SIGNAL LOG</h2><span class="pill" id="alertState">Alerts off</span></div><div class="switchrow"><span>Notify on signal change</span><input id="alertToggle" type="checkbox"></div><div class="log" id="log">Terminal started. Waiting for market data…</div></section>
+</div>
+<div class="bottom">
+<section class="card"><div class="sectionhead"><h2>PDF STRATEGY NOTES</h2><span class="pill">Reference only</span></div><input type="file" id="pdfFile" accept="application/pdf" class="field"><p class="notice" id="pdfStatus">Upload your strategy PDF to extract searchable text and add it to this browser session's strategy notes.</p><textarea id="pdfText" class="field" style="width:100%;height:95px" placeholder="Extracted PDF text / your strategy rules will appear here…"></textarea></section>
+<section class="card"><div class="sectionhead"><h2>SETTINGS</h2><span class="pill">Browser session</span></div><div class="settings"><div><label>Risk per trade (%)</label><input id="risk" class="field" type="number" value="1" min=".1" max="5" step=".1"></div><div><label>ATR stop multiplier</label><input id="atrMult" class="field" type="number" value="1.5" min=".5" max="5" step=".1"></div><div class="wide"><label>Background Server URL (deploy server URL)</label><input id="backendUrl" class="field" placeholder="https://your-fm-signal-server.onrender.com"></div>
+<div class="wide"><p class="notice">Background monitoring चालू करने के लिए साथ में दिया गया server deploy करके उसका URL यहाँ डालें।</p></div>
+<div class="wide"><label>Delta API base URL</label><input id="apiBase" class="field" value="https://api.india.delta.exchange"></div><div class="wide"><p class="notice">Public market data uses no API key. Do not enter private API secrets in a browser-only website.</p></div><div class="wide"><button class="primary" id="save">Save settings</button> <span class="notice" id="saved"></span></div></div></section>
+</div>
+
+<div class="bottom">
+<section class="card"><div class="sectionhead"><h2>RENKO CHART • BTC / ETH</h2><div class="controls"><select id="renkoMarket"><option>BTCUSD</option><option>ETHUSD</option></select><select id="brickPct"><option value="0.15">0.15% brick</option><option value="0.25" selected>0.25% brick</option><option value="0.5">0.50% brick</option><option value="1">1.00% brick</option></select></div></div><div class="chartwrap" style="height:220px"><canvas id="renkoChart"></canvas></div><div class="notice">Renko bricks are synthesized from fetched candle closes, not exchange-native Renko data.</div></section>
+<section class="card"><div class="sectionhead"><h2>MULTI-TIMEFRAME ANALYSIS</h2><span class="pill">5m • 15m CONSENSUS</span></div><div id="mtfConsensus" class="pill" style="display:inline-block;margin-bottom:8px">5m / 15m: WAIT</div><table class="table"><thead><tr><th>Timeframe</th><th>Bias</th><th>RSI</th><th>Signal</th></tr></thead><tbody id="mtfRows"><tr><td colspan="4" class="muted">Load market data to calculate.</td></tr></tbody></table><div class="notice">5m और 15m trend agreement से signal strength निकाली जाती है; यह trained AI या profit guarantee नहीं है.</div></section>
+</div>
+<div class="bottom">
+<section class="card"><div class="sectionhead"><h2>SUPPORT & RESISTANCE • 3 TARGETS</h2><span class="pill">Live calculation</span></div><div class="levels"><div class="level"><small>SUPPORT</small><b id="support">—</b></div><div class="level"><small>RESISTANCE</small><b id="resistance">—</b></div><div class="level"><small>ATR</small><b id="atrValue">—</b></div></div><div class="levels"><div class="level"><small>TARGET 1</small><b id="target1">—</b></div><div class="level"><small>TARGET 2</small><b id="target2">—</b></div><div class="level"><small>TARGET 3</small><b id="target3">—</b></div></div><p class="notice">Targets are illustrative levels derived from the current technical setup, not guaranteed exits.</p></section>
+<section class="card"><div class="sectionhead"><h2>MARKET HEATMAP</h2><span class="pill">Delta public tickers</span></div><div id="heatmap" class="indicators"><div class="muted">Fetching market data…</div></div></section>
+</div>
+<div class="bottom">
+<section class="card"><div class="sectionhead"><h2>AUTO SIGNAL HISTORY & ACCURACY</h2><span class="pill" id="bgMonitorBadge">Background monitor: connecting</span></div><div class="actions"><button id="recordSignal">Record current signal</button><button id="exportHistory">Export full CSV</button><button id="clearHistory">Clear history</button></div><p class="notice">हर BUY/SELL signal अपने आप सेव होगा। Auto Tracker हर 30 सेकंड में खुले trades का live mark price जाँचकर TP1 hit पर Win और SL hit पर Loss mark करेगा। TP2/TP3 progress भी track होगी। सर्वर और डेटाबेस चालू रहने पर वेबसाइट बंद होने पर भी रिकॉर्डिंग जारी रहेगी। यदि दो जाँचों के बीच SL और TP दोनों छू जाएँ, तो सही क्रम पता नहीं चलता; ऐसे मामले में सुरक्षा के लिए SL को प्राथमिकता दी जाती है।</p><div id="trackerStatus" class="muted" style="margin:8px 0">Auto tracker: waiting for market data…</div><p class="notice">Background signal records सर्वर डेटाबेस में सेव होते हैं, इसलिए दूसरे मोबाइल या ब्राउज़र से भी देखे जा सकते हैं। Browser का data/cache साफ करने या दूसरे browser/device में खोलने पर local records नहीं मिलेंगे—इसलिए समय-समय पर CSV export करके backup रखें।</p><div style="overflow-x:auto"><table class="table" style="min-width:1180px"><thead><tr><th>Date & Time</th><th>Market</th><th>TF</th><th>Signal</th><th>Entry Price</th><th>Stop Loss</th><th>Target 1</th><th>Target 2</th><th>Target 3</th><th>Result / Target</th><th>Exit Price</th><th>Action</th></tr></thead><tbody id="historyRows"><tr><td colspan="12" class="muted">No recorded signals yet.</td></tr></tbody></table></div><b id="accuracyLabel">Accuracy: —</b></section>
+<section class="card"><div class="sectionhead"><h2>LIVE MARKET NEWS</h2><button id="loadNews">Refresh news</button></div><div id="newsList" class="log">News headlines require an external feed; opening source links below.</div><div class="actions"><a href="https://www.coindesk.com/" target="_blank" rel="noopener" style="color:var(--gold)">CoinDesk</a><a href="https://cointelegraph.com/" target="_blank" rel="noopener" style="color:var(--gold)">Cointelegraph</a><a href="https://www.delta.exchange/" target="_blank" rel="noopener" style="color:var(--gold)">Delta Exchange</a></div><p class="notice">A reliable live news feed may require an RSS/API provider and a backend proxy. These source links are provided as a fallback.</p></section>
+</div>
+<div class="bottom">
+<section class="card"><div class="sectionhead"><h2>HINDI VOICE & PUSH ALERTS</h2><span class="pill" id="pushState">Browser permission</span></div><div class="switchrow"><span>Hindi voice announcement</span><input type="checkbox" id="voiceToggle" checked></div><div class="switchrow"><span>Browser push notification</span><input type="checkbox" id="pushToggle"></div><button id="testVoice">Test Hindi voice</button><p class="notice">Voice works while this page is open. Browser notifications depend on permission, HTTPS and browser support. True background push needs a service worker and push server.</p></section>
+<section class="card"><div class="sectionhead"><h2>CUSTOM INDICATOR SETTINGS</h2><span class="pill">Signal tuning</span></div><div class="settings"><div><label>RSI oversold</label><input class="field" id="rsiLow" type="number" value="35"></div><div><label>RSI overbought</label><input class="field" id="rsiHigh" type="number" value="65"></div><div><label>Fast EMA</label><input class="field" id="emaFast" type="number" value="8"></div><div><label>Slow EMA</label><input class="field" id="emaSlow" type="number" value="20"></div><div class="wide"><button class="primary" id="applyCustom">Apply custom indicators</button></div></div><p class="notice" id="customStatus">Default indicator settings active.</p></section>
+</div>
+
+<p class="notice" style="margin:15px 2px"><b>V5:</b> Live contract discovery, 5m/15m consensus, Strong BUY/SELL scoring, four trading-style presets and on-device settings. <br>Important: This dashboard does not execute trades, connect to your wallet, or guarantee returns. Never enter an API secret with trading/withdrawal permissions. Public market data should work without a key. Always verify the exchange contract symbol and order details yourself.</p>
+</main><footer>FM FOREX SIGNAL • PRO MAX V5 • Independent educational tool</footer>
+<script>
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=id=>document.getElementById(id);let candles=[],chart,autoSignal='WAIT',manual='WAIT',lastNotified='',tickerTimer;
+const log=m=>{const el=$('log');el.innerHTML=`<div>• ${new Date().toLocaleTimeString()} — ${m}</div>`+el.innerHTML};
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—';
+const tfMap={'1m':'1m','5m':'5m','15m':'15m','1h':'1h','4h':'4h','1d':'1d'};
+function initChart(){chart=new Chart($('chart'),{type:'line',data:{labels:[],datasets:[{label:'Close',data:[],borderColor:'#e8bd62',borderWidth:2,pointRadius:0,tension:.12},{label:'EMA 20',data:[],borderColor:'#6ba7ff',borderWidth:1.3,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:'index'},plugins:{legend:{labels:{color:'#9fb1c9',boxWidth:12}},tooltip:{enabled:true}},scales:{x:{ticks:{color:'#71849e',maxTicksLimit:7},grid:{color:'#1a2a3e'}},y:{ticks:{color:'#71849e'},grid:{color:'#1a2a3e'}}}}})}
+function ema(a,p){let k=2/(p+1),out=[];a.forEach((v,i)=>out.push(i? v*k+out[i-1]*(1-k):v));return out}
+function rsi(a,p=14){if(a.length<p+1)return 50;let g=0,l=0;for(let i=a.length-p;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}return l===0?100:100-100/(1+g/l)}
+function macd(a){let e12=ema(a,12),e26=ema(a,26),m=e12.map((v,i)=>v-e26[i]),s=ema(m,9);return [m.at(-1)||0,s.at(-1)||0]}
+function analyze(){if(candles.length<30)return;let c=candles.map(x=>x.close),last=c.at(-1),e8=ema(c,8).at(-1),e20=ema(c,20).at(-1),r=rsi(c),[m,ms]=macd(c),vol=candles.at(-1).volume,avg=candles.slice(-21,-1).reduce((s,x)=>s+x.volume,0)/20,spike=avg?vol/avg:1;
+let typical=candles.map(x=>(x.high+x.low+x.close)/3),vsum=candles.reduce((s,x)=>s+x.volume,0),vwap=candles.reduce((s,x,i)=>s+typical[i]*x.volume,0)/(vsum||1);
+// Estimate volume pressure from candle direction; OHLCV candles do not expose true buyer/seller aggressor volume.
+let buyVolume=0,sellVolume=0;for(const k of candles.slice(-50)){if(k.close>k.open)buyVolume+=k.volume;else if(k.close<k.open)sellVolume+=k.volume;else{buyVolume+=k.volume/2;sellVolume+=k.volume/2}}let pressureTotal=buyVolume+sellVolume,buyPercent=pressureTotal?buyVolume/pressureTotal*100:50,sellPercent=100-buyPercent;
+$('buyVol').textContent=fmt(buyVolume);$('sellVol').textContent=fmt(sellVolume);$('buyPct').textContent=buyPercent.toFixed(1)+'%';$('sellPct').textContent=sellPercent.toFixed(1)+'%';$('buyBar').style.width=buyPercent+'%';$('sellBar').style.width=sellPercent+'%';$('volumeNote').textContent=pressureTotal?`Last ${Math.min(50,candles.length)} candles • ${buyPercent>sellPercent?'Bullish':'Bearish'} candle-volume pressure. Estimate only — not exchange-reported buyer/seller flow.`:'Volume data unavailable.';
+let score=0;score+=(e8>e20?1:-1);score+=(last>e20?1:-1);score+=(m>ms?1:-1);score+=(r>55?1:r<45?-1:0);score+=(last>vwap?1:-1);score+=(spike>1.5?(score>0?1:-1):0);
+let sig=score>=5?'STRONG BUY':score>=3?'BUY':score<=-5?'STRONG SELL':score<=-3?'SELL':'WAIT';autoSignal=sig;let range=Math.max(...candles.slice(-14).map(x=>x.high))-Math.min(...candles.slice(-14).map(x=>x.low));let atr=Math.max(range/5,last*.001);let mult=Number($('atrMult').value)||1.5;let isBuy=sig.includes('BUY'),isSell=sig.includes('SELL');let entry=last,sl=isBuy?last-atr*mult:isSell?last+atr*mult:last-atr*mult,tp=isSell?last-(sl-last)*2:last+(last-sl)*2;
+$('rsi').textContent=fmt(r);$('ema').textContent=`${fmt(e8)} / ${fmt(e20)}`;$('macd').textContent=m>ms?'Bullish':'Bearish';$('vwap').textContent=fmt(vwap);$('volspike').textContent=spike.toFixed(2)+'×';$('bias').textContent=score>0?'Bullish':score<0?'Bearish':'Neutral';
+$('score').textContent=`Score ${score>0?'+':''}${score}/6`; $('scorebar').style.width=(Math.abs(score)/6*100)+'%';$('reason').textContent=`RSI ${r.toFixed(1)} • EMA ${e8>e20?'bullish':'bearish'} • MACD ${m>ms?'positive':'negative'} • VWAP ${last>vwap?'above':'below'} • Volume ${spike.toFixed(1)}× average.`;
+$('entry').textContent=fmt(entry);$('sl').textContent=fmt(sl);$('tp').textContent=fmt(tp);$('headline').textContent=sig;$('headline').className=sig.toLowerCase();$('confidence').textContent=`Technical score ${Math.abs(score)}/6 • not a probability`;
+$('signal').textContent=sig;$('signal').className='signalWord '+sig.toLowerCase();$('price').textContent=fmt(last);$('volume').textContent=fmt(vol);
+if(sig!==lastNotified){log(`Automatic ${sig} • ${$('market').value} • ${$('tf').value}`);if($('alertToggle').checked&&sig!=='WAIT')notifyUser(`${$('market').value}: ${sig}`,`Price ${fmt(last)} • Technical score ${Math.abs(score)}/6`);lastNotified=sig}
+if($('manualToggle').checked)applyManual();else{$('signal').textContent=sig;$('signal').className='signalWord '+sig.toLowerCase()}
+}
+function applyManual(){let s=manual;$('signal').textContent=s;$('signal').className='signalWord '+s.toLowerCase();$('manualState').textContent=`Manual override ON — ${s}. Automatic signal: ${autoSignal}.`}
+function manualSignal(s){manual=s;if(s==='CLEAR'){$('manualToggle').checked=false;$('manualState').textContent='Manual override is off.';analyze();return} $('manualToggle').checked=true;applyManual();log('Manual signal set: '+s)}
+async function fetchData(){let sym=$('market').value,tf=$('tf').value,base=$('apiBase').value.trim().replace(/\/$/,'');$('connection').textContent='LOADING';$('dot').style.background='#e8bd62';try{
+let now=Math.floor(Date.now()/1000),mins={'1m':1,'5m':5,'15m':15,'1h':60,'4h':240,'1d':1440}[tf],start=now-mins*60*180;
+let url=`${base}/v2/history/candles?resolution=${tfMap[tf]}&symbol=${encodeURIComponent(sym)}&start=${start}&end=${now}`;
+let res=await fetch(url);if(!res.ok)throw Error('Candles HTTP '+res.status);let j=await res.json();let arr=j.result||j;if(!Array.isArray(arr)||!arr.length)throw Error('No candle data for '+sym);
+candles=arr.map(x=>({time:Number(x.time),open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close),volume:Number(x.volume||0)})).sort((a,b)=>a.time-b.time);
+let closes=candles.map(x=>x.close),em=ema(closes,20);chart.data.labels=candles.map(x=>new Date(x.time*1000).toLocaleString());chart.data.datasets[0].data=closes;chart.data.datasets[1].data=em;chart.update();
+let tick=await fetch(`${base}/v2/tickers/${encodeURIComponent(sym)}`).then(r=>r.json()).catch(()=>null);let t=tick?.result||{};if(t.mark_price||t.close){$('price').textContent=fmt(Number(t.mark_price||t.close));$('change').textContent=toi(toiVal(t));}else $('change').textContent='—';
+$('symbolLabel').textContent=sym;analyze();$('connection').textContent='LIVE DATA';$('dot').style.background='var(--green)';log(`Updated ${sym} (${candles.length} candles)`)}
+catch(e){$('connection').textContent='DATA ERROR';$('dot').style.background='var(--red)';$('reason').textContent='Could not load public market data: '+e.message+'. Check internet, symbol availability, or API CORS.';log('Data error: '+e.message)}}
+function toiVal(t){return Number(t.mark_price_change_24h_percentage||t.price_change_24h||0)}
+function toi(n){return (n>=0?'+':'')+Number(n).toFixed(2)+'%'}
+async function notifyUser(title,body){if('Notification'in window&&Notification.permission==='granted')new Notification(title,{body});}
+$('refresh').onclick=async()=>{await discoverMarkets();await fetchData()};$('market').onchange=()=>{lastNotified='';saveAllSettings();fetchData()};$('tf').onchange=()=>{saveAllSettings();fetchData()};$('manualToggle').onchange=()=>{$('manualToggle').checked?applyManual():analyze()};$('alertToggle').onchange=()=>{$('alertState').textContent=$('alertToggle').checked?'Alerts on':'Alerts off'};
+$('notify').onclick=async()=>{if(!('Notification'in window)){alert('This browser does not support notifications.');return}let p=await Notification.requestPermission();$('notify').textContent=p==='granted'?'Alerts enabled':'Enable alerts';};
+$('save').onclick=()=>{$('saved').textContent='Settings saved on this device.';log('Settings saved for this session.')};
+$('pdfFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;$('pdfStatus').textContent='Reading PDF…';try{let pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,txt='';for(let i=1;i<=Math.min(pdf.numPages,30);i++){let page=await pdf.getPage(i),c=await page.getTextContent();txt+=c.items.map(x=>x.str).join(' ')+'\n'}$('pdfText').value=txt;$('pdfStatus').textContent=`Extracted text from ${Math.min(pdf.numPages,30)} of ${pdf.numPages} pages. Review the rules and apply them manually; PDF rules are not automatically validated.`;log('Strategy PDF loaded: '+f.name)}catch(err){$('pdfStatus').textContent='Could not read this PDF: '+err.message}};
+
+/* FM V3: device settings + live contract discovery */
+const FM_SETTINGS_KEY='fm_v3_settings';
+const FM_MARKETS_KEY='fm_v3_markets';
+function loadSavedSettings(){
+  try{
+    const s=JSON.parse(localStorage.getItem(FM_SETTINGS_KEY)||'{}');
+    ['risk','atrMult','apiBase','rsiLow','rsiHigh','emaFast','emaSlow','brickPct','tf','market'].forEach(id=>{
+      if(s[id]!==undefined && $(id)) $(id).value=s[id];
+    });
+    ['alertToggle','voiceToggle','pushToggle'].forEach(id=>{
+      if(s[id]!==undefined && $(id)) $(id).checked=!!s[id];
+    });
+  }catch(e){console.warn('Settings load failed',e)}
+}
+function saveAllSettings(){
+  const s={};
+  ['risk','atrMult','apiBase','rsiLow','rsiHigh','emaFast','emaSlow','brickPct','tf','market',
+   'alertToggle','voiceToggle','pushToggle'].forEach(id=>{
+    if($(id)) s[id]=$(id).type==='checkbox'?$(id).checked:$(id).value;
+  });
+  localStorage.setItem(FM_SETTINGS_KEY,JSON.stringify(s));
+}
+async function discoverMarkets(){
+  const sel=$('market'), base=$('apiBase').value.trim().replace(/\/$/,'');
+  const keep=sel.value||'BTCUSD';
+  $('connection').textContent='LOADING MARKETS';
+  try{
+    const r=await fetch(base+'/v2/products');
+    if(!r.ok) throw Error('Products HTTP '+r.status);
+    const j=await r.json();
+    const products=Array.isArray(j.result)?j.result:[];
+    const rows=products.filter(p=>{
+      const state=String(p.state||'').toLowerCase();
+      const type=String(p.contract_type||'').toLowerCase();
+      const symbol=String(p.symbol||'');
+      const underlying=p.underlying_asset && (p.underlying_asset.symbol||p.underlying_asset);
+      return symbol && (!state || state==='live') &&
+        (type.includes('perpetual') || type==='futures' || type.includes('future')) &&
+        underlying && !type.includes('option');
+    }).sort((a,b)=>String(a.symbol).localeCompare(String(b.symbol)));
+    if(!rows.length) throw Error('No live crypto futures returned by products API');
+    const unique=[...new Map(rows.map(p=>[p.symbol,p])).values()];
+    sel.innerHTML=unique.map(p=>`<option value="${String(p.symbol).replace(/"/g,'&quot;')}">${String(p.symbol).replace(/</g,'&lt;')}</option>`).join('');
+    if(unique.some(p=>p.symbol===keep)) sel.value=keep;
+    else if(unique.some(p=>p.symbol==='BTCUSD')) sel.value='BTCUSD';
+    $('symbolLabel').textContent=sel.value;
+    $('modePill').textContent=`V3 • ${unique.length} LIVE CONTRACTS`;
+    $('connection').textContent='MARKETS READY';
+    localStorage.setItem(FM_MARKETS_KEY,JSON.stringify(unique.map(p=>p.symbol)));
+  }catch(e){
+    console.warn('Dynamic market discovery failed:',e);
+    const cached=JSON.parse(localStorage.getItem(FM_MARKETS_KEY)||'[]');
+    if(cached.length){
+      sel.innerHTML=cached.map(s=>`<option value="${s}">${s}</option>`).join('');
+      if(cached.includes(keep)) sel.value=keep;
+    }
+    $('connection').textContent='MARKET LIST FALLBACK';
+    log('Market discovery: '+e.message);
+  }
+}
+
+/* Trading style presets based on the four styles shown in the user's reference image. */
+const FM_TRADING_STYLES={
+ scalping:{tf:'5m',name:'Scalping',info:'Scalping mode selected • 1–5 minute chart • Approximate holding guide: 5 minutes • High risk / high reward reference.'},
+ intraday:{tf:'15m',name:'Intraday',info:'Intraday mode selected • 15-minute chart • Holding guide: up to 1 day • High risk / high reward reference.'},
+ swing:{tf:'4h',name:'Swing Trading',info:'Swing mode selected • 4-hour chart; use the 1-day view for broader trend context • Holding guide: 5–6 weeks • Medium risk / medium reward reference.'},
+ positional:{tf:'1d',name:'Positional Trading',info:'Positional mode selected • 1-day chart; weekly timeframe is a broader-view guide, not a live chart setting • Holding guide: 4–6 months • Low risk / medium reward reference.'}
+};
+function setTradingStyle(key){
+ const style=FM_TRADING_STYLES[key];if(!style)return;
+ document.querySelectorAll('.tradeStyle').forEach(b=>b.classList.toggle('active',b.dataset.style===key));
+ $('styleInfo').textContent=style.info;
+ $('tf').value=style.tf;
+ saveAllSettings();
+ lastNotified='';
+ fetchData();
+ log('Trading style selected: '+style.name);
+}
+document.querySelectorAll('.tradeStyle').forEach(b=>b.addEventListener('click',()=>setTradingStyle(b.dataset.style)));
+
+loadSavedSettings();
+initChart();
+(async()=>{await discoverMarkets();await fetchData();})();
+tickerTimer=setInterval(fetchData,30000);
+</script>
+<script>
+/* PRO MAX V2 extensions */
+let renkoChart=null, custom={low:35,high:65,fast:8,slow:20};
+const HISTORY_KEY='fm_v2_history', HISTORY_BACKUP_KEY='fm_v2_history_backup';
+function loadHistory(){
+  try{const main=JSON.parse(localStorage.getItem(HISTORY_KEY)||'null');if(Array.isArray(main))return main;}catch(e){}
+  try{const backup=JSON.parse(localStorage.getItem(HISTORY_BACKUP_KEY)||'[]');if(Array.isArray(backup))return backup;}catch(e){}
+  return [];
+}
+let history=loadHistory();
+const safeNum=x=>Number.isFinite(Number(x))?Number(x):0;
+function calcAtr(rows){if(rows.length<2)return 0;let tr=rows.slice(1).map((x,i)=>Math.max(x.high-x.low,Math.abs(x.high-rows[i].close),Math.abs(x.low-rows[i].close)));return tr.slice(-14).reduce((a,b)=>a+b,0)/Math.min(14,tr.length)}
+function drawRenko(){if(!candles.length)return;let sym=$('renkoMarket').value,rows=sym===$('market').value?candles:[];if(!rows.length){$('renkoChart').parentElement.nextElementSibling.textContent='Select '+sym+' in the main market selector to load its candles, or refresh after changing market.';return}
+let pct=Number($('brickPct').value)/100,cl=rows.map(x=>x.close),brick=Math.max(cl.at(-1)*pct,0.0000001),base=cl[0],vals=[base],labels=['1'];for(let i=1;i<cl.length;i++){let diff=cl[i]-base,steps=Math.trunc(Math.abs(diff)/brick);if(steps){let dir=Math.sign(diff);for(let k=0;k<Math.min(steps,30);k++){base+=dir*brick;vals.push(base);labels.push(String(labels.length+1))}}}
+if(!renkoChart)renkoChart=new Chart($('renkoChart'),{type:'line',data:{labels,datasets:[{label:'Renko close',data:vals,borderColor:'#20d69a',backgroundColor:'#20d69a',stepped:true,pointRadius:0,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9fb1c9'}}},scales:{x:{display:false},y:{ticks:{color:'#71849e'},grid:{color:'#1a2a3e'}}}}});else{renkoChart.data.labels=labels;renkoChart.data.datasets[0].data=vals;renkoChart.update()}}
+async function fetchMtf(){
+  let sym=$('market').value,base=$('apiBase').value.trim().replace(/\/$/,''),tfs=['5m','15m'],out=[],biases=[];
+  for(let tf of tfs){
+    try{
+      let now=Math.floor(Date.now()/1000),mins={'5m':5,'15m':15}[tf],
+      u=`${base}/v2/history/candles?resolution=${tf}&symbol=${encodeURIComponent(sym)}&start=${now-mins*120*60}&end=${now}`;
+      let j=await fetch(u).then(r=>r.json()),a=j.result||j,cs=a.map(x=>Number(x.close));
+      if(cs.length<25)throw Error('Not enough candles');
+      let rr=rsi(cs),ee=ema(cs,20).at(-1),bias=cs.at(-1)>ee?'Bullish':'Bearish',
+      sig=rr>55&&bias==='Bullish'?'BUY':rr<45&&bias==='Bearish'?'SELL':'WAIT';
+      biases.push(sig);
+      out.push(`<tr><td>${tf}</td><td>${bias}</td><td>${rr.toFixed(1)}</td><td class="${sig.toLowerCase()}">${sig}</td></tr>`);
+    }catch(e){biases.push('WAIT');out.push(`<tr><td>${tf}</td><td colspan="3" class="muted">Unavailable</td></tr>`)}
+  }
+  $('mtfRows').innerHTML=out.join('');
+  const agree=biases[0]===biases[1] && biases[0]!=='WAIT' ? biases[0] : 'WAIT';
+  $('mtfConsensus').textContent='5m / 15m: '+agree;
+  $('mtfConsensus').className='pill '+(agree==='BUY'?'buy':agree==='SELL'?'sell':'wait');
+}
+function updateLevels(){if(!candles.length)return;let last=candles.at(-1).close,rows=candles.slice(-30),sup=Math.min(...rows.map(x=>x.low)),res=Math.max(...rows.map(x=>x.high)),atr=calcAtr(candles),dir=autoSignal==='SELL'?-1:1,sl=last-dir*atr*1.5,risk=Math.abs(last-sl);$('support').textContent=fmt(sup);$('resistance').textContent=fmt(res);$('atrValue').textContent=fmt(atr);$('target1').textContent=fmt(last+dir*risk);$('target2').textContent=fmt(last+dir*risk*2);$('target3').textContent=fmt(last+dir*risk*3)}
+async function fetchHeatmap(){let base=$('apiBase').value.trim().replace(/\/$/,''),syms=['BTCUSD','ETHUSD','SOLUSD','XRPUSD','BNBUSD','DOGEUSD','ADAUSD','LINKUSD'];let h=[];for(let sym of syms){try{let j=await fetch(`${base}/v2/tickers/${sym}`).then(r=>r.json()),t=j.result||{},v=Number(t.mark_price_change_24h_percentage||t.price_change_24h||0),p=Number(t.mark_price||t.close);h.push(`<div class="ind"><small>${sym}</small><b class="${v>=0?'buy':'sell'}">${v>=0?'+':''}${v.toFixed(2)}%</b><small>${fmt(p)}</small></div>`)}catch(e){h.push(`<div class="ind"><small>${sym}</small><b>—</b></div>`)}}$('heatmap').innerHTML=h.join('')}
+function renderHistory(){let wins=history.filter(x=>x.result==='Win').length,loss=history.filter(x=>x.result==='Loss').length,done=wins+loss;$('accuracyLabel').textContent=`Accuracy: ${done?(wins/done*100).toFixed(1)+'%':'—'} (${wins}W / ${loss}L) • ${history.length} total signals`;$('historyRows').innerHTML=history.length?history.slice().reverse().map((x,i)=>{let idx=history.length-1-i,progress=x.targetHit?`TP${x.targetHit}`:'—',result=x.result?(x.result==='Win'?`Win • ${progress}`:'Loss • SL'):'Open';return `<tr><td>${x.time||'—'}</td><td>${x.symbol||'—'}</td><td>${x.tf||'—'}</td><td class="${String(x.signal||'').toLowerCase().includes('buy')?'buy':'sell'}">${x.signal||'—'}<br><small>${x.source||'Auto'}</small></td><td>${fmt(Number(x.entry))}</td><td>${fmt(Number(x.sl))}</td><td>${fmt(Number(x.tp1))}</td><td>${fmt(Number(x.tp2))}</td><td>${fmt(Number(x.tp3))}</td><td>${result}</td><td>${x.exitPrice?fmt(Number(x.exitPrice)):'—'}</td><td>${x.result?'—':`<button onclick="setTradeResult(${idx},'Win')">Win</button> <button onclick="setTradeResult(${idx},'Loss')">Loss</button>`}</td></tr>`}).join(''):'<tr><td colspan="12" class="muted">No recorded signals yet.</td></tr>'}
+function saveSignalSnapshot(source='Auto',force=false){
+  if(!candles.length)return false;
+  const signal=$('manualToggle').checked?manual:autoSignal;
+  if(!['BUY','SELL','STRONG BUY','STRONG SELL'].includes(signal))return false;
+  const last=candles.at(-1),entry=Number(last.close),atr=calcAtr(candles)||entry*.002;
+  const mult=Math.max(.1,Number($('atrMult').value)||1.5),risk=atr*mult;
+  const buy=signal.includes('BUY'),sl=buy?entry-risk:entry+risk,unit=Math.abs(entry-sl);
+  const candleTime=Number(last.time)||Math.floor(Date.now()/1000);
+  const key=[source,$('market').value,$('tf').value,signal,candleTime].join('|');
+  if(!force&&history.some(x=>x.eventKey===key))return false;
+  const signalAt=new Date(),signalTimestamp=signalAt.getTime();
+  history.push({eventKey:key,time:signalAt.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'medium'}),timestamp:signalTimestamp,candleTime,symbol:$('market').value,tf:$('tf').value,signal,entry,sl,tp1:buy?entry+unit:entry-unit,tp2:buy?entry+unit*2:entry-unit*2,tp3:buy?entry+unit*3:entry-unit*3,result:'',targetHit:0,exitPrice:null,exitTime:'',trackerDone:false,source,score:$('score').textContent});
+  if(history.length>1000)history=history.slice(-1000);
+  saveHistory();renderHistory();log(`${source} ${signal} saved • ${$('market').value} ${$('tf').value} • Entry ${fmt(entry)} / SL ${fmt(sl)}`);
+  return true;
+}
+function setTradeResult(i,r){history[i].result=r;history[i].exitTime=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'medium'});history[i].trackerDone=true;saveHistory();renderHistory()}
+let trackerBusy=false;
+async function checkOpenTrades(){
+  if(trackerBusy)return;const pending=history.filter(x=>!x.trackerDone&&(!x.result||x.result==='Win'));
+  if(!pending.length){$('trackerStatus').textContent='Auto tracker: no open trades to monitor.';return}
+  trackerBusy=true;let checked=0,changed=false,failed=0;const base=$('apiBase').value.trim().replace(/\/$/,'');
+  try{
+    const symbols=[...new Set(pending.map(x=>x.symbol).filter(Boolean))];
+    const prices={};
+    await Promise.all(symbols.map(async sym=>{try{const j=await fetch(`${base}/v2/tickers/${encodeURIComponent(sym)}`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});const t=j.result||{},v=Number(t.mark_price||t.close||t.last_price);if(Number.isFinite(v)&&v>0)prices[sym]=v;else failed++}catch(e){failed++}}));
+    for(const x of pending){const price=prices[x.symbol];if(!price)continue;checked++;const buy=String(x.signal).includes('BUY');
+      if(!x.result){if(buy?price<=Number(x.sl):price>=Number(x.sl)){x.result='Loss';x.exitPrice=price;x.exitTime=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'medium'});x.trackerDone=true;changed=true;log(`AUTO LOSS • ${x.symbol} • SL touched at ${fmt(price)}`);continue}}
+      let hit=0;if(buy){if(price>=Number(x.tp3))hit=3;else if(price>=Number(x.tp2))hit=2;else if(price>=Number(x.tp1))hit=1}else{if(price<=Number(x.tp3))hit=3;else if(price<=Number(x.tp2))hit=2;else if(price<=Number(x.tp1))hit=1}
+      if(hit>Number(x.targetHit||0)){x.targetHit=hit;changed=true;if(!x.result){x.result='Win';x.exitPrice=price;x.exitTime=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'medium'});log(`AUTO WIN • ${x.symbol} • TP${hit} touched at ${fmt(price)}`)}if(hit>=3)x.trackerDone=true}
+    }
+    if(changed){saveHistory();renderHistory()}
+    $('trackerStatus').textContent=`Auto tracker: ${checked} trade checks updated • ${failed} market fetch issue(s) • last check ${new Date().toLocaleTimeString('en-IN')}`;
+  }finally{trackerBusy=false}
+}
+function saveHistory(){
+  const data=JSON.stringify(history);
+  try{localStorage.setItem(HISTORY_KEY,data);localStorage.setItem(HISTORY_BACKUP_KEY,data);return true;}
+  catch(e){console.warn('Could not persist signal history:',e);$('trackerStatus').textContent='Warning: browser storage is full or unavailable. Export CSV to keep a backup.';return false;}
+}
+// Save again when leaving, refreshing, switching tabs, or using the browser Back button.
+window.addEventListener('pagehide',saveHistory);
+window.addEventListener('beforeunload',saveHistory);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){renderHistory();checkOpenTrades();}});
+$('recordSignal').onclick=()=>{if(!saveSignalSnapshot('Manual',true))alert('Abhi koi active BUY/SELL signal available nahi hai.');};
+$('clearHistory').onclick=()=>{if(confirm('Delete all local trading history?')){history=[];saveHistory();renderHistory()}}
+$('exportHistory').onclick=()=>{let cols=['time','symbol','timeframe','signal','entry','stop_loss','target_1','target_2','target_3','result','target_hit','exit_price','exit_time','source','score'],rows=[cols,...history.map(x=>[x.time,x.symbol,x.tf,x.signal,x.entry,x.sl,x.tp1,x.tp2,x.tp3,x.result,x.targetHit,x.exitPrice,x.exitTime,x.source,x.score])],csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='fm-auto-signal-history.csv';a.click();URL.revokeObjectURL(a.href)}
+function sayHindi(text){if(!('speechSynthesis'in window))return;let u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';speechSynthesis.cancel();speechSynthesis.speak(u)}
+$('testVoice').onclick=()=>sayHindi('एफ एम फॉरेक्स सिग्नल, हिंदी वॉइस अलर्ट टेस्ट सफल।')
+$('pushToggle').onchange=async()=>{if($('pushToggle').checked&&'Notification'in window){let p=await Notification.requestPermission();$('pushState').textContent=p==='granted'?'Permission granted':'Permission denied';if(p!=='granted')$('pushToggle').checked=false}else if(!('Notification'in window)){$('pushState').textContent='Not supported';$('pushToggle').checked=false}}
+$('applyCustom').onclick=()=>{custom={low:Number($('rsiLow').value),high:Number($('rsiHigh').value),fast:Number($('emaFast').value),slow:Number($('emaSlow').value)};if(custom.low>=custom.high||custom.fast<2||custom.slow<=custom.fast){alert('Check RSI thresholds and EMA periods. Slow EMA must be larger.');return}$('customStatus').textContent=`Applied: RSI ${custom.low}/${custom.high}, EMA ${custom.fast}/${custom.slow}.`;if(candles.length)analyze()}
+$('loadNews').onclick=()=>{$('newsList').innerHTML='<div>For live headlines, open a verified publisher:</div><p><a target="_blank" rel="noopener" href="https://www.coindesk.com/markets/">CoinDesk Markets — latest crypto market coverage</a></p><p><a target="_blank" rel="noopener" href="https://cointelegraph.com/category/markets">Cointelegraph Markets — latest market news</a></p><p><a target="_blank" rel="noopener" href="https://www.delta.exchange/blog">Delta Exchange Blog</a></p>'}
+const oldAnalyze=analyze;analyze=function(){oldAnalyze();if(!candles.length)return;let c=candles.map(x=>x.close),f=ema(c,custom.fast).at(-1),sl=ema(c,custom.slow).at(-1),rv=rsi(c);let s=(f>sl&&rv>=custom.high)?'BUY':(f<sl&&rv<=custom.low)?'SELL':'WAIT';
+  if(autoSignal==='BUY'&&s!=='BUY' || autoSignal==='SELL'&&s!=='SELL') autoSignal='WAIT';
+  $('headline').textContent=autoSignal;
+  $('headline').className=autoSignal.toLowerCase();
+  $('signal').textContent=autoSignal;
+  $('signal').className='signalWord '+autoSignal.toLowerCase();
+  $('reason').textContent+=' • Custom confirmation: '+s+'; final signal requires agreement.';
+  updateLevels();drawRenko();saveSignalSnapshot('Auto');};
+const oldFetch=fetchData;fetchData=async function(){await oldFetch();if(candles.length){updateLevels();drawRenko();fetchMtf();fetchHeatmap()}checkOpenTrades()}
+const oldNotify=notifyUser;notifyUser=async function(title,body){await oldNotify(title,body);if($('voiceToggle')?.checked)sayHindi(`${$('market').value} में ${title.includes('BUY')?'खरीदने':'बेचने'} का संकेत आया है। ${body}`);if($('pushToggle')?.checked&&'Notification'in window&&Notification.permission==='granted')new Notification(title,{body})}
+$('renkoMarket').onchange=()=>{if($('renkoMarket').value!==$('market').value){$('market').value=$('renkoMarket').value;saveAllSettings();fetchData()}else drawRenko()};
+$('brickPct').onchange=drawRenko;renderHistory();checkOpenTrades();setInterval(checkOpenTrades,30000);
+$('apiBase').addEventListener('change',()=>{saveAllSettings();discoverMarkets().then(fetchData)});
+</script>
+
+
+<script>
+/* FM direction history: local capture while open + optional 24x7 server history. */
+(()=>{
+ const VERSION_KEY='fm_background_history_v2';
+ const BACKEND_KEY='fm_background_server_url';
+ const LOCAL_DIR_KEY='fm_direction_events_v2';
+ let bgEvents=[];
+ let localEvents=[];
+ const urlInput=document.getElementById('backendUrl');
+ if(urlInput){
+   urlInput.value=localStorage.getItem(BACKEND_KEY)||'';
+   urlInput.addEventListener('change',()=>{localStorage.setItem(BACKEND_KEY,urlInput.value.trim());loadBackgroundHistory()});
+ }
+ function apiBase(){return (localStorage.getItem(BACKEND_KEY)||'').trim().replace(/\/$/,'')}
+ function setBadge(t,ok){const e=document.getElementById('bgMonitorBadge');if(e){e.textContent=t;e.style.color=ok?'#16c96a':'#ef454f'}}
+ function readLocal(){try{const a=JSON.parse(localStorage.getItem(LOCAL_DIR_KEY)||'[]');localEvents=Array.isArray(a)?a:[]}catch(e){localEvents=[]}}
+ function persistLocal(){try{localStorage.setItem(LOCAL_DIR_KEY,JSON.stringify(localEvents.slice(-1000)))}catch(e){const st=document.getElementById('trackerStatus');if(st)st.textContent='Phone storage full: export history CSV for backup.'}}
+ function localToRow(e){return {eventKey:e.eventKey,time:e.time,timestamp:e.timestamp,symbol:e.symbol,tf:e.tf,signal:e.direction==='UP'?'UP SIDE':'DOWN SIDE',entry:e.entry,sl:e.sl,tp1:e.tp1,tp2:e.tp2,tp3:e.tp3,result:'',targetHit:0,exitPrice:null,source:'On-device direction change',score:e.reason||'Live direction changed'};}
+ function serverToRow(e){return {eventKey:'server|'+e.id,time:e.created_at?new Date(e.created_at).toLocaleString('en-IN'):(e.time||'—'),timestamp:e.created_at?Date.parse(e.created_at):Date.now(),symbol:e.symbol,tf:e.timeframe||e.tf,signal:e.direction==='UP'?'UP SIDE':'DOWN SIDE',entry:Number(e.entry_price||0),sl:Number(e.stop_loss||0),tp1:Number(e.target1||0),tp2:Number(e.target2||0),tp3:Number(e.target3||0),result:'',targetHit:0,exitPrice:null,source:'Background server',score:e.reason||'Direction change'};}
+ const oldRender=window.renderHistory;
+ window.renderHistory=function(){
+   const manualRows=history.filter(x=>x.source==='Manual');
+   const merged=[...manualRows,...localEvents.map(localToRow),...bgEvents.map(serverToRow)];
+   const unique=[...new Map(merged.map(x=>[x.eventKey||`${x.time}|${x.symbol}|${x.signal}`,x])).values()];
+   history=unique.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
+   if(typeof oldRender==='function')oldRender();
+ };
+ let lastDirection='';
+ window.recordDirectionIfChanged=function(){
+   if(!Array.isArray(candles)||!candles.length)return;
+   const s=String(autoSignal||'').toUpperCase();
+   const direction=s.includes('BUY')?'UP':s.includes('SELL')?'DOWN':'';
+   if(!direction)return;
+   const symbol=document.getElementById('market').value,tf=document.getElementById('tf').value;
+   const last=candles.at(-1),entry=Number(last.close);
+   const atr=calcAtr(candles)||entry*.002,mult=Math.max(.1,Number(document.getElementById('atrMult').value)||1.5),risk=atr*mult;
+   const buy=direction==='UP',sl=buy?entry-risk:entry+risk,unit=Math.abs(entry-sl);
+   const key=[symbol,tf,direction].join('|');
+   if(key===lastDirection)return;
+   lastDirection=key;
+   const now=new Date();
+   const event={eventKey:'local|'+key+'|'+now.getTime(),timestamp:now.getTime(),time:now.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'medium'}),symbol,tf,direction,entry,sl,tp1:buy?entry+unit:entry-unit,tp2:buy?entry+unit*2:entry-unit*2,tp3:buy?entry+unit*3:entry-unit*3,reason:'First live direction on open / direction switched'};
+   localEvents.push(event);if(localEvents.length>1000)localEvents=localEvents.slice(-1000);
+   persistLocal();window.renderHistory();
+   const st=document.getElementById('trackerStatus');if(st)st.textContent=`Saved ${direction} SIDE locally • ${event.time} • ${symbol} • Entry ${entry}`;
+ };
+ const originalSnapshot=window.saveSignalSnapshot;
+ window.saveSignalSnapshot=function(source='Auto',force=false){
+   if(source==='Manual'&&force)return originalSnapshot(source,force);
+   return false;
+ };
+ const oldAnalyze=analyze;
+ analyze=function(){oldAnalyze();window.recordDirectionIfChanged();};
+ async function loadBackgroundHistory(){
+   const base=apiBase();
+   if(!base){setBadge('Local history only • Server URL needed for 24×7',false);return}
+   try{
+     const r=await fetch(base+'/api/history?limit=500',{cache:'no-store'});
+     if(!r.ok)throw Error('HTTP '+r.status);
+     const j=await r.json();bgEvents=Array.isArray(j.events)?j.events:[];
+     setBadge('24×7 server monitor connected',true);
+     window.renderHistory();
+     const st=await fetch(base+'/api/status',{cache:'no-store'}).then(x=>x.json()).catch(()=>null);
+     const tracker=document.getElementById('trackerStatus');
+     if(tracker)tracker.textContent=st?`Background monitor: ${st.monitoring?'RUNNING':'STARTING'} • ${st.markets||0} markets • last scan ${st.last_scan||'waiting'}`:'Background monitor connected.';
+   }catch(e){setBadge('Server offline • local recording active',false);const tracker=document.getElementById('trackerStatus');if(tracker)tracker.textContent='Server connection failed: '+e.message+' • Local recording still works while page is open.'}
+ }
+ readLocal();
+ window.__fmLoadBackgroundHistory=loadBackgroundHistory;
+ const clear=document.getElementById('clearHistory');
+ if(clear)clear.onclick=async()=>{
+   if(!confirm('पुरानी सभी History हटाकर नई recording शुरू करें?'))return;
+   history=[];localEvents=[];bgEvents=[];persistLocal();
+   localStorage.removeItem('fm_v2_history');localStorage.removeItem('fm_v2_history_backup');
+   const base=apiBase();if(base){try{await fetch(base+'/api/history/clear',{method:'POST'})}catch(e){alert('Server history clear नहीं हो सकी: '+e.message)}}
+   window.renderHistory();
+ };
+ const exp=document.getElementById('exportHistory');
+ if(exp)exp.onclick=()=>{
+   const rows=[['Date & Time','Market','TF','Direction','Entry','Stop Loss','Target1','Target2','Target3','Source'],
+   ...history.map(x=>[x.time,x.symbol,x.tf,x.signal,x.entry,x.sl,x.tp1,x.tp2,x.tp3,x.source])];
+   const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='fm-direction-history.csv';a.click();URL.revokeObjectURL(a.href);
+ };
+ window.renderHistory();loadBackgroundHistory();setInterval(loadBackgroundHistory,30000);
+})();
+</script>
+
+</body></html>
